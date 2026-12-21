@@ -1,0 +1,19 @@
+Add `is_admin` to your existing app/Models/User.php model. For Laravel's default User model, update it like this:
+
+protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'is_admin',
+];
+
+protected function casts(): array
+{
+    return [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'is_admin' => 'boolean',
+    ];
+}
+
+If your model already has these properties/methods, merge the additions rather than duplicating them.
